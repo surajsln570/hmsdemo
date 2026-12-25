@@ -1,6 +1,6 @@
-﻿import NextAuth from "next-auth"
+import NextAuth from "next-auth"
 import Credentials from "next-auth/providers/credentials"
-import { authConfig } from "@/auth.config."
+import { authConfig } from "@/auth.config"
 import { findUserByCredentials } from "@/lib/mock-data/users"
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
