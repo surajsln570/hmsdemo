@@ -7,6 +7,13 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Loader2 } from "lucide-react"
 
 const roleHome: Record<string, string> = {
@@ -20,21 +27,31 @@ const roleHome: Record<string, string> = {
 }
 
 const demoCredentials = [
-  { role: "Admin", email: "admin@citycare.com", password: "Admin@123" },
-  { role: "Doctor", email: "doctor@citycare.com", password: "Doctor@123" },
-  { role: "Nurse", email: "nurse@citycare.com", password: "Nurse@123" },
-  { role: "Pharmacist", email: "pharmacist@citycare.com", password: "Pharma@123" },
-  { role: "Receptionist", email: "reception@citycare.com", password: "Reception@123" },
-  { role: "Billing Staff", email: "billing@citycare.com", password: "Billing@123" },
-  { role: "Lab Technician", email: "labtech@citycare.com", password: "LabTech@123" },
+  { role: "admin", label: "Admin", email: "admin@citycare.com", password: "Admin@123" },
+  { role: "doctor", label: "Doctor", email: "doctor@citycare.com", password: "Doctor@123" },
+  { role: "nurse", label: "Nurse", email: "nurse@citycare.com", password: "Nurse@123" },
+  { role: "pharmacist", label: "Pharmacist", email: "pharmacist@citycare.com", password: "Pharma@123" },
+  { role: "receptionist", label: "Receptionist", email: "reception@citycare.com", password: "Reception@123" },
+  { role: "billing_staff", label: "Billing Staff", email: "billing@citycare.com", password: "Billing@123" },
+  { role: "lab_technician", label: "Lab Technician", email: "labtech@citycare.com", password: "LabTech@123" },
 ]
 
 export default function LoginPage() {
   const router = useRouter()
+  const [selectedRole, setSelectedRole] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
+
+  function handleRoleSelect(role: string) {
+    setSelectedRole(role)
+    const cred = demoCredentials.find((c) => c.role === role)
+    if (cred) {
+      setEmail(cred.email)
+      setPassword(cred.password)
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -73,6 +90,21 @@ export default function LoginPage() {
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
+              <Label>Select Role (Demo)</Label>
+              <Select value={selectedRole} onValueChange={handleRoleSelect}>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Choose a role to auto-fill credentials" />
+                </SelectTrigger>
+                <SelectContent>
+                  {demoCredentials.map((cred) => (
+                    <SelectItem key={cred.role} value={cred.role}>
+                      {cred.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
@@ -98,15 +130,6 @@ export default function LoginPage() {
               Sign In
             </Button>
           </form>
-
-          <div className="mt-6 space-y-1 border-t pt-4 text-xs text-muted-foreground">
-            <p className="font-medium">Demo credentials</p>
-            {demoCredentials.map((cred) => (
-              <p key={cred.role}>
-                {cred.role}: {cred.email} / {cred.password}
-              </p>
-            ))}
-          </div>
         </CardContent>
       </Card>
     </div>
