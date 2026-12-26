@@ -32,10 +32,11 @@ import {
   PatientForm,
   PatientFormValues,
 } from "@/components/admin/patients/patient-form"
-import { Patient, mockPatients } from "@/lib/mock-data/patients"
+import { Patient } from "@/lib/mock-data/patients"
+import { usePatients } from "@/hooks/use-patients"
 
 export function PatientsTable() {
-  const [patients, setPatients] = useState<Patient[]>(mockPatients)
+  const { patients, setPatients } = usePatients()
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState("")
   const [formOpen, setFormOpen] = useState(false)

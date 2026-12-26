@@ -32,10 +32,11 @@ import {
   AppointmentForm,
   AppointmentFormValues,
 } from "@/components/admin/appointments/appointment-form"
-import { Appointment, mockAppointments } from "@/lib/mock-data/appointments"
+import { Appointment } from "@/lib/mock-data/appointments"
+import { useAppointments } from "@/hooks/use-appointments"
 
 export function AppointmentsTable() {
-  const [appointments, setAppointments] = useState<Appointment[]>(mockAppointments)
+  const { appointments, setAppointments } = useAppointments()
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState("")
   const [formOpen, setFormOpen] = useState(false)

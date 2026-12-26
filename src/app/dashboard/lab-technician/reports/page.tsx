@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { CheckCircle2, PlayCircle } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -13,7 +12,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { mockLabTests, LabTest } from "@/lib/mock-data/lab-technician-dashboard"
+import { useLabTests } from "@/hooks/use-lab-tests"
 
 const statusVariant: Record<string, "default" | "secondary" | "outline"> = {
   pending: "outline",
@@ -22,14 +21,14 @@ const statusVariant: Record<string, "default" | "secondary" | "outline"> = {
 }
 
 export default function LabReportsPage() {
-  const [tests, setTests] = useState<LabTest[]>(mockLabTests)
+  const { labTests, setLabTests } = useLabTests()
 
   function startTest(id: string) {
-    setTests((prev) => prev.map((t) => (t.id === id ? { ...t, status: "in-progress" } : t)))
+    setLabTests((prev) => prev.map((t) => (t.id === id ? { ...t, status: "in-progress" } : t)))
   }
 
   function completeTest(id: string) {
-    setTests((prev) => prev.map((t) => (t.id === id ? { ...t, status: "completed" } : t)))
+    setLabTests((prev) => prev.map((t) => (t.id === id ? { ...t, status: "completed" } : t)))
   }
 
   return (
@@ -53,7 +52,7 @@ export default function LabReportsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {tests.map((test) => (
+              {labTests.map((test) => (
                 <TableRow key={test.id}>
                   <TableCell>{test.testId}</TableCell>
                   <TableCell>{test.patientName}</TableCell>

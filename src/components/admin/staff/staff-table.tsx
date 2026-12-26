@@ -29,10 +29,11 @@ import {
 import { Card, CardContent } from "@/components/ui/card"
 import { getStaffColumns } from "@/components/admin/staff/staff-columns"
 import { StaffForm, StaffFormValues } from "@/components/admin/staff/staff-form"
-import { Staff, mockStaff } from "@/lib/mock-data/staff"
+import { Staff } from "@/lib/mock-data/staff"
+import { useStaff } from "@/hooks/use-staff"
 
 export function StaffTable() {
-  const [staff, setStaff] = useState<Staff[]>(mockStaff)
+  const { staff, setStaff } = useStaff()
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState("")
   const [formOpen, setFormOpen] = useState(false)
