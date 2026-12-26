@@ -32,7 +32,11 @@ import { StaffForm, StaffFormValues } from "@/components/admin/staff/staff-form"
 import { Staff } from "@/lib/mock-data/staff"
 import { useStaff } from "@/hooks/use-staff"
 
-export function StaffTable() {
+interface StaffTableProps {
+  readOnly?: boolean
+}
+
+export function StaffTable({ readOnly = false }: StaffTableProps) {
   const { staff, setStaff } = useStaff()
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState("")
@@ -68,7 +72,10 @@ export function StaffTable() {
     }
   }
 
-  const columns = getStaffColumns({ onEdit: handleEdit, onDelete: handleDelete })
+  const columns = getStaffColumns({
+    onEdit: readOnly ? () => {} : handleEdit,
+    onDelete: readOnly ? () => {} : handleDelete,
+  }).filter((col) => !(readOnly && col.id === "actions"))
 
   const table = useReactTable({
     data: staff,
@@ -138,10 +145,12 @@ export function StaffTable() {
               </SelectContent>
             </Select>
           </div>
-          <Button onClick={handleAdd}>
-            <Plus className="mr-2 h-4 w-4" />
-            Add Staff
-          </Button>
+          {!readOnly && (
+            <Button onClick={handleAdd}>
+              <Plus className="mr-2 h-4 w-4" />
+              Add Staff
+            </Button>
+          )}
         </div>
 
         <Table>
@@ -182,12 +191,14 @@ export function StaffTable() {
           </TableBody>
         </Table>
 
-        <StaffForm
-          open={formOpen}
-          onOpenChange={setFormOpen}
-          staff={editingStaff}
-          onSubmit={handleSubmit}
-        />
+        {!readOnly && (
+          <StaffForm
+            open={formOpen}
+            onOpenChange={setFormOpen}
+            staff={editingStaff}
+            onSubmit={handleSubmit}
+          />
+        )}
       </CardContent>
     </Card>
   )

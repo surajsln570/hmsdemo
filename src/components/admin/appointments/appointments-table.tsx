@@ -35,7 +35,11 @@ import {
 import { Appointment } from "@/lib/mock-data/appointments"
 import { useAppointments } from "@/hooks/use-appointments"
 
-export function AppointmentsTable() {
+interface AppointmentsTableProps {
+  readOnly?: boolean
+}
+
+export function AppointmentsTable({ readOnly = false }: AppointmentsTableProps) {
   const { appointments, setAppointments } = useAppointments()
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState("")
@@ -73,7 +77,10 @@ export function AppointmentsTable() {
     }
   }
 
-  const columns = getAppointmentColumns({ onEdit: handleEdit, onDelete: handleDelete })
+  const columns = getAppointmentColumns({
+    onEdit: readOnly ? () => {} : handleEdit,
+    onDelete: readOnly ? () => {} : handleDelete,
+  }).filter((col) => !(readOnly && col.id === "actions"))
 
   const table = useReactTable({
     data: appointments,
@@ -121,10 +128,12 @@ export function AppointmentsTable() {
               </SelectContent>
             </Select>
           </div>
-          <Button onClick={handleAdd}>
-            <Plus className="mr-2 h-4 w-4" />
-            Add Appointment
-          </Button>
+          {!readOnly && (
+            <Button onClick={handleAdd}>
+              <Plus className="mr-2 h-4 w-4" />
+              Add Appointment
+            </Button>
+          )}
         </div>
 
         <Table>
@@ -165,12 +174,14 @@ export function AppointmentsTable() {
           </TableBody>
         </Table>
 
-        <AppointmentForm
-          open={formOpen}
-          onOpenChange={setFormOpen}
-          appointment={editingAppointment}
-          onSubmit={handleSubmit}
-        />
+        {!readOnly && (
+          <AppointmentForm
+            open={formOpen}
+            onOpenChange={setFormOpen}
+            appointment={editingAppointment}
+            onSubmit={handleSubmit}
+          />
+        )}
       </CardContent>
     </Card>
   )
