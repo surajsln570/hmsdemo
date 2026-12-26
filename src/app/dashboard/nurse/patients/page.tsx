@@ -1,4 +1,5 @@
-import { mockPatients } from "@/lib/mock-data/patients"
+"use client"
+
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -9,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { usePatients } from "@/hooks/use-patients"
 
 const statusVariant: Record<string, "default" | "secondary" | "outline"> = {
   admitted: "default",
@@ -17,6 +19,8 @@ const statusVariant: Record<string, "default" | "secondary" | "outline"> = {
 }
 
 export default function NursePatientsPage() {
+  const { patients } = usePatients()
+
   return (
     <div className="space-y-6">
       <div>
@@ -37,7 +41,7 @@ export default function NursePatientsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {mockPatients
+              {patients
                 .filter((p) => p.status === "admitted")
                 .map((patient) => (
                   <TableRow key={patient.id}>

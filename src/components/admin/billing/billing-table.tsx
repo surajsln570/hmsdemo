@@ -35,7 +35,8 @@ import {
 } from "@/components/ui/dialog"
 import { getBillingColumns } from "@/components/admin/billing/billing-columns"
 import { BillingForm, InvoiceFormValues } from "@/components/admin/billing/billing-form"
-import { Invoice, mockInvoices } from "@/lib/mock-data/billing"
+import { Invoice } from "@/lib/mock-data/billing"
+import { useInvoices } from "@/hooks/use-invoices"
 import { formatCurrency } from "@/lib/utils"
 
 function deriveStatus(total: number, paid: number): Invoice["status"] {
@@ -45,7 +46,7 @@ function deriveStatus(total: number, paid: number): Invoice["status"] {
 }
 
 export function BillingTable() {
-  const [invoices, setInvoices] = useState<Invoice[]>(mockInvoices)
+  const { invoices, setInvoices } = useInvoices()
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState("")
   const [formOpen, setFormOpen] = useState(false)
