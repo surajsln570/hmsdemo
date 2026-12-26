@@ -1,5 +1,8 @@
 export { auth as middleware } from "@/auth"
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/login"],
+  matcher: [
+    "/dashboard/:path*",
+    "/login",
+  ],
 }

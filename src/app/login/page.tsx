@@ -14,6 +14,9 @@ const roleHome: Record<string, string> = {
   doctor: "/dashboard/doctor",
   nurse: "/dashboard/nurse",
   pharmacist: "/dashboard/pharmacist",
+  receptionist: "/dashboard/receptionist",
+  billing_staff: "/dashboard/billing-staff",
+  lab_technician: "/dashboard/lab-technician",
 }
 
 const demoCredentials = [
@@ -21,6 +24,9 @@ const demoCredentials = [
   { role: "Doctor", email: "doctor@citycare.com", password: "Doctor@123" },
   { role: "Nurse", email: "nurse@citycare.com", password: "Nurse@123" },
   { role: "Pharmacist", email: "pharmacist@citycare.com", password: "Pharma@123" },
+  { role: "Receptionist", email: "reception@citycare.com", password: "Reception@123" },
+  { role: "Billing Staff", email: "billing@citycare.com", password: "Billing@123" },
+  { role: "Lab Technician", email: "labtech@citycare.com", password: "LabTech@123" },
 ]
 
 export default function LoginPage() {

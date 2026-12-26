@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useSession } from "next-auth/react"
+import { useTheme } from "next-themes"
 import {
   Card,
   CardContent,
@@ -15,9 +16,14 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 
 export function SettingsContent() {
   const { data: session } = useSession()
-  const [darkMode, setDarkMode] = useState(false)
+  const { theme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
   const [emailNotifications, setEmailNotifications] = useState(true)
   const [smsNotifications, setSmsNotifications] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const name = session?.user?.name ?? "-"
   const email = session?.user?.email ?? "-"
@@ -69,7 +75,12 @@ export function SettingsContent() {
                 Toggle dark theme across the dashboard
               </p>
             </div>
-            <Switch checked={darkMode} onCheckedChange={setDarkMode} />
+            {mounted && (
+              <Switch
+                checked={theme === "dark"}
+                onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
+              />
+            )}
           </div>
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
