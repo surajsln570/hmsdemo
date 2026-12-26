@@ -35,7 +35,11 @@ import {
 import { Patient } from "@/lib/mock-data/patients"
 import { usePatients } from "@/hooks/use-patients"
 
-export function PatientsTable() {
+interface PatientsTableProps {
+  readOnly?: boolean
+}
+
+export function PatientsTable({ readOnly = false }: PatientsTableProps) {
   const { patients, setPatients } = usePatients()
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState("")
@@ -73,7 +77,10 @@ export function PatientsTable() {
     }
   }
 
-  const columns = getPatientColumns({ onEdit: handleEdit, onDelete: handleDelete })
+  const columns = getPatientColumns({
+    onEdit: readOnly ? () => {} : handleEdit,
+    onDelete: readOnly ? () => {} : handleDelete,
+  }).filter((col) => !(readOnly && col.id === "actions"))
 
   const table = useReactTable({
     data: patients,
@@ -121,10 +128,12 @@ export function PatientsTable() {
               </SelectContent>
             </Select>
           </div>
-          <Button onClick={handleAdd}>
-            <Plus className="mr-2 h-4 w-4" />
-            Add Patient
-          </Button>
+          {!readOnly && (
+            <Button onClick={handleAdd}>
+              <Plus className="mr-2 h-4 w-4" />
+              Add Patient
+            </Button>
+          )}
         </div>
 
         <Table>
@@ -165,12 +174,14 @@ export function PatientsTable() {
           </TableBody>
         </Table>
 
-        <PatientForm
-          open={formOpen}
-          onOpenChange={setFormOpen}
-          patient={editingPatient}
-          onSubmit={handleSubmit}
-        />
+        {!readOnly && (
+          <PatientForm
+            open={formOpen}
+            onOpenChange={setFormOpen}
+            patient={editingPatient}
+            onSubmit={handleSubmit}
+          />
+        )}
       </CardContent>
     </Card>
   )

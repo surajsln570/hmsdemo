@@ -16,16 +16,6 @@ import {
 } from "@/components/ui/select"
 import { Loader2 } from "lucide-react"
 
-const roleHome: Record<string, string> = {
-  admin: "/dashboard/admin",
-  doctor: "/dashboard/doctor",
-  nurse: "/dashboard/nurse",
-  pharmacist: "/dashboard/pharmacist",
-  receptionist: "/dashboard/receptionist",
-  billing_staff: "/dashboard/billing-staff",
-  lab_technician: "/dashboard/lab-technician",
-}
-
 const demoCredentials = [
   { role: "admin", label: "Admin", email: "admin@citycare.com", password: "Admin@123" },
   { role: "doctor", label: "Doctor", email: "doctor@citycare.com", password: "Doctor@123" },
@@ -70,14 +60,8 @@ export default function LoginPage() {
       return
     }
 
-    const session = await getSession()
-    const role = session?.user?.role
-
-    if (role && roleHome[role]) {
-      router.push(roleHome[role])
-    } else {
-      router.push("/login")
-    }
+    await getSession()
+    router.push("/dashboard")
   }
 
   return (

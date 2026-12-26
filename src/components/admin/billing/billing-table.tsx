@@ -45,7 +45,11 @@ function deriveStatus(total: number, paid: number): Invoice["status"] {
   return "partial"
 }
 
-export function BillingTable() {
+interface BillingTableProps {
+  readOnly?: boolean
+}
+
+export function BillingTable({ readOnly = false }: BillingTableProps) {
   const { invoices, setInvoices } = useInvoices()
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState("")
@@ -97,9 +101,9 @@ export function BillingTable() {
 
   const columns = getBillingColumns({
     onView: handleView,
-    onEdit: handleEdit,
-    onDelete: handleDelete,
-  })
+    onEdit: readOnly ? () => {} : handleEdit,
+    onDelete: readOnly ? () => {} : handleDelete,
+  }).filter((col) => !(readOnly && col.id === "actions"))
 
   const table = useReactTable({
     data: invoices,
@@ -147,10 +151,12 @@ export function BillingTable() {
               </SelectContent>
             </Select>
           </div>
-          <Button onClick={handleAdd}>
-            <Plus className="mr-2 h-4 w-4" />
-            New Invoice
-          </Button>
+          {!readOnly && (
+            <Button onClick={handleAdd}>
+              <Plus className="mr-2 h-4 w-4" />
+              New Invoice
+            </Button>
+          )}
         </div>
 
         <Table>
@@ -191,12 +197,14 @@ export function BillingTable() {
           </TableBody>
         </Table>
 
-        <BillingForm
-          open={formOpen}
-          onOpenChange={setFormOpen}
-          invoice={editingInvoice}
-          onSubmit={handleSubmit}
-        />
+        {!readOnly && (
+          <BillingForm
+            open={formOpen}
+            onOpenChange={setFormOpen}
+            invoice={editingInvoice}
+            onSubmit={handleSubmit}
+          />
+        )}
 
         <Dialog open={!!viewingInvoice} onOpenChange={(open) => !open && setViewingInvoice(null)}>
           <DialogContent className="sm:max-w-md">
